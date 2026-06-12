@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Meu Amor ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ffe4ec,#ffd6e7,#fff0f5);
+    font-family:Arial,sans-serif;
+}
+
+#inicio{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#botao{
+    background:#ff3366;
+    color:white;
+    border:none;
+    padding:20px 40px;
+    font-size:1.4rem;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(255,51,102,.4);
+    transition:.3s;
+    max-width:90%;
+}
+
+#botao:hover{
+    transform:scale(1.05);
+}
+
+#mensagem{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#d90429;
+    font-size:2rem;
+    font-weight:bold;
+    padding:25px;
+}
+
+#chuva{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    overflow:hidden;
+}
+
+.item{
+    position:absolute;
+    top:-100px;
+    white-space:nowrap;
+    user-select:none;
+    animation:cair linear forwards;
+}
+
+@keyframes cair{
+
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(120vh);
+        opacity:1;
+    }
+
+}
+
+#frase-central{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:2rem;
+    font-weight:bold;
+    color:#c1121f;
+    text-align:center;
+    z-index:1000;
+    text-shadow:0 0 15px rgba(255,255,255,.9);
+    pointer-events:none;
+    width:90%;
+}
+
+@media(max-width:600px){
+
+    #mensagem{
+        font-size:1.8rem;
+    }
+
+    #frase-central{
+        font-size:1.6rem;
+    }
+
+    #botao{
+        font-size:1.2rem;
+        padding:18px 25px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div id="inicio">
+    <button id="botao">
+        Clique aqui se você ama a Mara ❤️
+    </button>
+</div>
+
+<div id="mensagem">
+    <div>
+        Feliz Dia dos Namorados, meu amor ❤️
+    </div>
+</div>
+
+<div id="chuva">
+
+    <div id="frase-central">
+        Eu te amo infinitamente ❤️
+    </div>
+
+</div>
+
+<script>
+
+const botao = document.getElementById("botao");
+const inicio = document.getElementById("inicio");
+const mensagem = document.getElementById("mensagem");
+const chuva = document.getElementById("chuva");
+
+botao.addEventListener("click",()=>{
+
+    inicio.style.display="none";
+    mensagem.style.display="flex";
+
+    setTimeout(()=>{
+
+        mensagem.style.display="none";
+        chuva.style.display="block";
+
+        iniciarCascata();
+
+    },5000);
+
+});
+
+function iniciarCascata(){
+
+    const itens = [
+        "❤️","❤️","❤️","❤️","❤️","❤️","❤️","❤️",
+        "❤️","❤️","❤️","❤️","❤️","❤️",
+        "EU TE AMO",
+        "EU TE AMO",
+        "EU TE AMO",
+        "EU TE AMO",
+        "EU TE AMO"
+    ];
+
+    setInterval(()=>{
+
+        for(let i=0;i<3;i++){
+
+            const elemento = document.createElement("div");
+
+            elemento.classList.add("item");
+
+            elemento.innerHTML =
+            itens[Math.floor(Math.random()*itens.length)];
+
+            elemento.style.left =
+            Math.random()*100 + "vw";
+
+            elemento.style.fontSize =
+            (Math.random()*18 + 18) + "px";
+
+            elemento.style.animationDuration =
+            (Math.random()*3 + 5) + "s";
+
+            elemento.style.color = "#d00000";
+
+            elemento.style.fontWeight = "bold";
+
+            if(elemento.innerHTML === "EU TE AMO"){
+
+                elemento.style.fontSize = "24px";
+                elemento.style.textShadow =
+                "0 0 8px rgba(255,255,255,0.9)";
+
+            }
+
+            chuva.appendChild(elemento);
+
+            setTimeout(()=>{
+                elemento.remove();
+            },9000);
+
+        }
+
+    },180);
+
+}
+
+</script>
+
+</body>
+</html>
